@@ -18,7 +18,10 @@ header{border-bottom:1px solid var(--line);background:var(--surface)}
 .top>*{min-width:0;max-width:100%}
 .pills a{display:inline-flex;align-items:center;min-height:2.75rem;max-width:100%;overflow-wrap:anywhere;font-size:min(1rem,7vw);padding:.25rem .9rem;border:2px solid var(--line);border-radius:999px;text-decoration:none;font-weight:700}
 .pills a[aria-current]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
-header nav.pages{padding-top:.6rem;padding-bottom:.75rem}
+header nav.pages{padding-top:.3rem;padding-bottom:.35rem}
+header nav.pages .pills{gap:0 .2rem}
+header nav.pages a{border-color:transparent;font-weight:600;padding:.2rem .6rem;border-radius:.7rem}
+header nav.pages a[aria-current]{background:var(--soft);border-color:transparent;color:var(--ink);text-decoration:underline;text-decoration-thickness:.18em}
 main{padding-bottom:3rem}
 h1,h2,h3{overflow-wrap:anywhere}
 h1{font-size:min(2.1rem,11vw);line-height:1.25;margin:1.6rem 0 .6rem}
@@ -27,10 +30,13 @@ h3{font-size:1.2rem;line-height:1.4;margin:0 0 .4rem}
 p,ul,ol{max-width:40rem}
 ul,ol{padding-inline-start:1.4rem}li{margin:.45rem 0}
 .draft{background:var(--warn);border:2px solid var(--warn-line);border-radius:.8rem;padding:.6rem 1rem;max-width:none}
-.hero{display:grid;gap:1.5rem;align-items:center}
-.hero h1{font-size:min(2.7rem,14vw);margin-bottom:.2rem}
-.tagline{font-size:min(1.45rem,9vw);font-weight:700;color:var(--accent);margin:.2rem 0 .8rem}
-.status{display:inline-block;background:var(--soft);border-radius:.8rem;padding:.5rem .9rem;font-weight:700}
+.hero{display:grid;gap:2rem;align-items:center;padding:1.5rem 0 1rem}
+.hero h1{font-size:min(2.6rem,11vw);letter-spacing:-.01em;margin-bottom:.6rem}
+[lang=ar] .hero h1{letter-spacing:0;line-height:1.45}
+.eyebrow{font-weight:800;color:var(--muted);margin:1.4rem 0 0}
+.hero .eyebrow+h1{margin-top:.3rem}
+.lead{font-size:min(1.2rem,8vw);color:var(--muted);max-width:30rem}
+.status{display:inline-block;background:var(--soft);border-radius:.8rem;padding:.4rem .9rem;font-size:.95rem}
 .actions{display:flex;flex-wrap:wrap;gap:.7rem}
 .actions>*{min-width:0}
 .button{display:inline-flex;align-items:center;min-height:3.25rem;max-width:100%;overflow-wrap:anywhere;font-size:min(1rem,7vw);padding:.4rem 1.3rem;border-radius:.9rem;border:2px solid var(--accent);font-weight:800;text-decoration:none}
@@ -40,6 +46,10 @@ figure{margin:0;text-align:center}
 .cards{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));list-style:none;padding:0;max-width:none}
 .card{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:1.2rem;padding:1.2rem}
 .card img{margin-bottom:1rem}
+.small .card{padding:1rem 1.2rem}.card p{margin:.2rem 0 0;color:var(--muted)}
+.more a{display:inline-flex;align-items:center;min-height:2.75rem;font-weight:700}
+.note{margin-top:2.5rem;border:1px solid var(--line);border-radius:1.2rem;padding:0 1.2rem 1rem;font-size:.95rem}
+.note h2{font-size:1.15rem;margin:1rem 0 .2rem}
 .facts{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));list-style:none;padding:0;max-width:none}
 .facts li{margin:0;background:var(--soft);border-radius:.9rem;padding:.9rem 1rem;font-weight:700}
 .task{background:var(--surface);border:1px solid var(--line);border-radius:1.2rem;padding:1.2rem;margin-top:1.5rem;display:grid;gap:1.2rem;align-items:start}
