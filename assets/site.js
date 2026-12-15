@@ -13,7 +13,7 @@ function stage(el){
   if(rm||!('IntersectionObserver' in window)){show(8);return}
   var order=[1,2,4,8],n=0;
   function tick(){if(played)return;n++;if(n<order.length){show(order[n]);timer=setTimeout(tick,1300)}}
-  new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting&&e.intersectionRatio>.6&&!played){played=false;o.disconnect();timer=setTimeout(tick,900)}})},{threshold:[.6]}).observe(el);
+  new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting&&e.intersectionRatio>=.5&&!played){o.disconnect();timer=setTimeout(tick,900)}})},{threshold:[.5]}).observe(el);
 }
 [].forEach.call(document.querySelectorAll('.zstage[data-normal]'),stage);
 var box=document.querySelector('.car-box');

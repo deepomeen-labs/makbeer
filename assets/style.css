@@ -179,4 +179,22 @@ html:not(.js) .zshot img[data-x="8"]{inset-inline-start:50%}
 .slide.wide h3{justify-content:flex-start;font-size:1.7rem}
 .slide.wide p{margin-inline:0;font-size:1.2rem;max-width:26rem}}
 .cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,13.5rem),1fr));align-items:start}
+.zgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem 1rem;justify-items:center;margin-top:.6rem}
+.zfig{margin:0;text-align:center;min-width:0}.zfig figcaption{font-weight:800;padding:.4rem 0 0}
+.zgroup .zshot{width:min(7.6rem,36vw)}
+.zgroup .cap{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.zgroup .chips{margin:.6rem 0 0}
+.mini .slide.wide{padding:.6rem 1.4rem;min-height:0}
+.mini .slide.wide .vis{min-height:0}
+.mini .slide.wide .vis .shot{max-height:8.5rem}
+.mini .slide.wide .vis .stage{height:auto;width:auto;aspect-ratio:auto;display:inline-block;position:relative}
+.mini .slide.wide .vis .stage .shot{width:auto;height:auto;max-height:8.5rem;max-width:100%}
+.mini .ctl button.arrow{min-width:2.5rem;min-height:2.5rem;font-size:1.1rem}
+.mini .dots button{height:2.4rem}
+.zgroup .chips button{min-height:2.6rem}
+.mini .slide.wide h3{font-size:1.25rem}
+.mini .slide.wide p{font-size:1.05rem}
+@media (min-width:48rem){.zgrid{grid-template-columns:repeat(4,1fr)}.zgroup .zshot{width:min(7.4rem,20vw)}
+.mini .slide.wide{padding:.6rem 2rem;min-height:0}.mini .slide.wide .vis{min-height:0}.mini .slide.wide .vis .shot,.mini .slide.wide .vis .stage .shot{max-height:9rem}
+.mini .slide.wide h3{font-size:1.4rem}.mini .slide.wide p{font-size:1.1rem}}
 @media (prefers-reduced-motion:reduce){.js .zshot img{transition:none}.slides{scroll-behavior:auto}}
