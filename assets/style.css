@@ -56,8 +56,12 @@ figure{margin:0;text-align:center}
 .task h2{margin-top:0}
 .hero>*,.task>*{min-width:0}
 .warning{border-inline-start:.4rem solid var(--warn-line);background:var(--warn);border-radius:.6rem;padding:.6rem 1rem}
-.question{border-bottom:1px solid var(--line);padding-bottom:.6rem}
-.question h2{font-size:1.2rem;margin-top:1.6rem}
+.page{font-size:min(1.8rem,9vw);margin:1.2rem 0 .8rem}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:1.2rem;padding:.9rem 1.2rem 1rem;min-width:0}
+.panel h2{font-size:1.15rem;margin:.2rem 0 .4rem}.panel p,.panel ul,.panel ol{margin:.4rem 0;max-width:none}
+.question h2{font-size:1.1rem}
+.qgrid{display:grid;gap:.8rem}.stack{display:grid;gap:.8rem;max-width:48rem}
+@media(min-width:48rem){.qgrid{grid-template-columns:1fr 1fr}.panel:first-child:not(:has(h2)){grid-column:1/-1}.qgrid>.panel:last-child:nth-child(even):not(.question){grid-column:1/-1}.panel{padding:1rem 1.4rem 1.1rem}}
 section.lang{border-bottom:1px solid var(--line);padding-bottom:1.5rem}
 footer{border-top:1px solid var(--line);color:var(--muted);padding:1.5rem 0 2.5rem;font-size:.95rem}
 @media (min-width:48rem){.hero{grid-template-columns:3fr 2fr}.task{grid-template-columns:3fr 2fr}.task .words{order:0}}
@@ -96,6 +100,18 @@ summary{cursor:pointer;font-weight:800;min-height:3.25rem;display:flex;align-ite
 summary::before{content:"+";font-size:1.4rem;line-height:1;width:1.2rem;text-align:center;color:var(--accent)}
 details[open]>summary::before{content:"−"}
 summary:focus-visible,#pause:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.help{display:grid;gap:.8rem;margin:.8rem 0 .4rem}
+@media(min-width:48rem){.help{grid-template-columns:1fr 1fr;align-items:start}.help details{margin:0}}
+.fine{font-size:.9rem;color:var(--muted);margin:.4rem 0 0}
+h2.sect{font-size:1.25rem;margin:1.6rem 0 .6rem;display:flex;align-items:center;gap:.6rem}
+h2.sect::after{content:"";flex:1;height:1px;background:var(--line)}
+.tools{grid-template-columns:repeat(auto-fit,minmax(min(100%,11.5rem),1fr));align-items:stretch;gap:.8rem;margin:0}
+.tool{display:flex;flex-direction:column;gap:.2rem;padding:1rem 1.1rem}
+.tool h3{font-size:1.1rem}
+.tool .warning{flex:1;display:flex;gap:.5rem;align-items:flex-start;margin:.5rem 0;padding:.5rem .6rem;border-radius:.7rem;background:var(--warn);border:0;font-size:.9rem;color:var(--ink)}
+.tool .warning b{flex:none;display:inline-grid;place-items:center;width:1.3rem;height:1.3rem;border-radius:50%;background:var(--warn-line);color:var(--paper);font-size:.85rem}
+.tool details{border-top:1px solid var(--line);border-radius:0;margin-top:auto}.tool summary{min-height:2.75rem}
+.more{margin:1rem 0 0}
 .tool{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:1.2rem;padding:1.1rem}
 .tool h3{margin:0}.tool p{margin:.3rem 0;color:var(--muted)}
 .tool details{border:0;padding:0;margin:0}.tool summary{color:var(--accent)}
@@ -181,7 +197,6 @@ html:not(.js) .zshot img[data-x="8"]{inset-inline-start:50%}
 .slide.wide .zshot{height:12.5rem}
 .slide.wide h3{justify-content:flex-start;font-size:1.7rem}
 .slide.wide p{margin-inline:0;font-size:1.2rem;max-width:26rem}}
-.cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,13.5rem),1fr));align-items:start}
 .zgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem 1rem;justify-items:center;margin-top:.6rem}
 .zfig{margin:0;text-align:center;min-width:0}.zfig figcaption{font-weight:800;padding:.4rem 0 0}
 .zgroup .zshot{width:min(7.6rem,36vw)}
@@ -194,7 +209,8 @@ html:not(.js) .zshot img[data-x="8"]{inset-inline-start:50%}
 .mini .slide.wide .vis .stage .shot{width:auto;height:auto;max-height:8.5rem;max-width:100%}
 .mini .ctl button.arrow{min-width:2.5rem;min-height:2.5rem;font-size:1.1rem}
 .mini .dots button{height:2.4rem}
-.zgroup .chips button{min-height:2.6rem}
+.zgroup .chips button,.zstage .chips button{min-height:2.75rem;min-width:2.9rem}
+.dots button{min-width:2.75rem}
 .mini .slide.wide h3{font-size:1.25rem}
 .mini .slide.wide p{font-size:1.05rem}
 @media (min-width:48rem){.zgrid{grid-template-columns:repeat(4,1fr)}.zgroup .zshot{width:min(7.4rem,20vw)}
