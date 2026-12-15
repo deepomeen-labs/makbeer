@@ -15,7 +15,7 @@ function stage(el){
   function tick(){if(played)return;n++;if(n<order.length){show(order[n]);timer=setTimeout(tick,1300)}}
   new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting&&e.intersectionRatio>.6&&!played){played=false;o.disconnect();timer=setTimeout(tick,900)}})},{threshold:[.6]}).observe(el);
 }
-[].forEach.call(document.querySelectorAll('.stage[data-normal]'),stage);
+[].forEach.call(document.querySelectorAll('.zstage[data-normal]'),stage);
 var box=document.querySelector('.car-box');
 if(!box)return;
 var row=box.querySelector('.slides'),slides=[].slice.call(row.children),dots=box.querySelector('.dots'),cur=0,rtl=document.dir==='rtl'||document.documentElement.dir==='rtl';
