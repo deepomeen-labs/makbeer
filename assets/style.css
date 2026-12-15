@@ -102,6 +102,7 @@ details[open]>summary::before{content:"−"}
 summary:focus-visible,#pause:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .help{display:grid;gap:.8rem;margin:.8rem 0 .4rem}
 @media(min-width:48rem){.help{grid-template-columns:1fr 1fr;align-items:start}.help details{margin:0}}
+.draft2{background:var(--soft);border-radius:.8rem;padding:.7rem 1rem;max-width:40rem}
 .fine{font-size:.9rem;color:var(--muted);margin:.4rem 0 0}
 h2.sect{font-size:1.25rem;margin:1.6rem 0 .6rem;display:flex;align-items:center;gap:.6rem}
 h2.sect::after{content:"";flex:1;height:1px;background:var(--line)}
