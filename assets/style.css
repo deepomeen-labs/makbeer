@@ -97,6 +97,7 @@ summary:focus-visible,#pause:focus-visible{outline:3px solid var(--accent);outli
 .tool details{border:0;padding:0;margin:0}.tool summary{color:var(--accent)}
 .tool .shot{max-width:11rem;margin:.5rem auto}
 .shot.tall{max-width:9.5rem;margin-left:auto;margin-right:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 .hero2{background:linear-gradient(160deg,#0b2a1e 0%,#0f4a31 55%,#06703d 100%);color:#fff;border-radius:1.6rem;padding:1.6rem 1.3rem 1.4rem;margin-top:1.2rem;overflow:hidden}
 .hero2-in{display:grid;gap:1.2rem;align-items:center;grid-template-areas:"t" "s" "p"}
@@ -156,4 +157,13 @@ html:not(.js) .zshot img[data-x="8"]{inset-inline-start:50%}
 [dir=rtl] .arrow{transform:scaleX(-1)}
 @media (min-width:48rem){.zshot{width:min(100%,11rem)}.hero2-in{grid-template-columns:1.15fr .85fr;grid-template-areas:"t s" "p s";align-items:start}.slide{flex-basis:calc(50% - .5rem)}.slides{padding-inline:.1rem}}
 @media (min-width:56rem){.slide{flex-basis:calc(33.333% - .7rem);padding:.8rem}.js .slide .chips{grid-template-columns:repeat(4,1fr);width:9.5rem}.slide .chips button{font-size:.9rem}}
+.slide.wide{grid-template-columns:1fr;justify-items:center;text-align:center;align-content:start}
+.slide.wide .shot{max-width:22rem;margin:0 auto}
+.slide.wide .stage{width:min(100%,11rem);margin:0 auto}
+.slide.wide .stage .shot.tall{max-width:none}
+.slide.wide .zstage .zshot{width:min(100%,9.5rem)}
+.slide.wide p{margin-inline:auto}
+.slide.wide h3{display:flex;align-items:center;justify-content:center;gap:.5rem}
+.slide.wide .num{display:inline-grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:1rem}
+@media (min-width:56rem){.slide.wide{flex-basis:calc(50% - .5rem)}}
 @media (prefers-reduced-motion:reduce){.js .zshot img{transition:none}.slides{scroll-behavior:auto}}
