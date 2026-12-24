@@ -1,33 +1,83 @@
-(function(){
-document.documentElement.classList.add('js');
-var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-function stage(el){
-  var imgs=[].slice.call(el.querySelectorAll('img[data-x]')),cap=el.querySelector('.cap'),chips=el.querySelector('.chips'),
-      names={},played=false,timer=null;
-  function show(x){imgs.forEach(function(i){i.classList.toggle('on',i.dataset.x===String(x))});
-    [].forEach.call(chips.children,function(b){b.setAttribute('aria-pressed',b.dataset.x===String(x))});
-    cap.textContent=x===1?el.dataset.normal:el.dataset.step.replace('{n}',x)}
-  [].forEach.call(chips.children,function(b){b.addEventListener('click',function(){stop();show(+b.dataset.x)})});
-  function stop(){played=true;if(timer){clearTimeout(timer);timer=null}}
-  show(rm?8:1);
-  if(rm||!('IntersectionObserver' in window)){show(8);return}
-  var order=[1,2,4,8],n=0;
-  function tick(){if(played)return;n++;if(n<order.length){show(order[n]);timer=setTimeout(tick,1300)}}
-  new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting&&e.intersectionRatio>=.5&&!played){o.disconnect();timer=setTimeout(tick,900)}})},{threshold:[.5]}).observe(el);
-}
-[].forEach.call(document.querySelectorAll('.zstage[data-normal]'),stage);
-var box=document.querySelector('.car-box');
-if(!box)return;
-var row=box.querySelector('.slides'),slides=[].slice.call(row.children),dots=box.querySelector('.dots'),cur=0,rtl=document.dir==='rtl'||document.documentElement.dir==='rtl';
-slides.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',dots.dataset.slide.replace('{n}',i+1).replace('{m}',slides.length));
-  b.addEventListener('click',function(){go(i)});dots.appendChild(b)});
-function mark(i){cur=i;[].forEach.call(dots.children,function(b,k){if(k===i)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
-  slides.forEach(function(s,k){s.setAttribute('aria-label',dots.dataset.slide.replace('{n}',k+1).replace('{m}',slides.length))})}
-function go(i){i=Math.max(0,Math.min(slides.length-1,i));slides[i].scrollIntoView({behavior:rm?'auto':'smooth',inline:'center',block:'nearest'});mark(i)}
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&e.intersectionRatio>=.6)mark(slides.indexOf(e.target))})},{root:row,threshold:[.6]});
-slides.forEach(function(s){io.observe(s)});
-box.querySelector('.prev').addEventListener('click',function(){go(cur-1)});
-box.querySelector('.next').addEventListener('click',function(){go(cur+1)});
-row.addEventListener('keydown',function(e){var k=e.key;if(k==='ArrowRight'){e.preventDefault();go(cur+(rtl?-1:1))}else if(k==='ArrowLeft'){e.preventDefault();go(cur+(rtl?1:-1))}});
-mark(0);
-})();
+/* Small helpers for short pages: one section at a time, folded answers, and two display choices kept in this
+   browser only (bigger text, strong contrast). Nothing is sent anywhere. Without scripts every section shows. */
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  var names = ["bigger", "contrast"];
+  var each = function (selector, fn, within) { Array.prototype.forEach.call((within || document).querySelectorAll(selector), fn); };
+
+  function read(name) {
+    try { return window.localStorage.getItem("mk-" + name) === "1"; } catch (e) { return false; }
+  }
+
+  function write(name, on) {
+    try {
+      if (on) { window.localStorage.setItem("mk-" + name, "1"); } else { window.localStorage.removeItem("mk-" + name); }
+    } catch (e) { /* the choice then lasts for this page only */ }
+  }
+
+  names.forEach(function (name) { if (read(name)) { root.classList.add(name); } });
+  root.classList.add("js");
+
+  function target() { return location.hash ? document.getElementById(location.hash.slice(1)) : null; }
+
+  /* Sections shown one at a time. */
+  function showPanel() {
+    var panels = document.querySelectorAll(".panel");
+    if (!panels.length) { return null; }
+    var wanted = target();
+    var chosen = panels[0];
+    Array.prototype.forEach.call(panels, function (panel) { if (wanted && panel.contains(wanted)) { chosen = panel; } });
+    Array.prototype.forEach.call(panels, function (panel) { panel.classList.toggle("on", panel === chosen); });
+    var current = null;
+    each(".tabs a", function (link) {
+      var on = link.getAttribute("href") === "#" + chosen.id;
+      if (on) { link.setAttribute("aria-current", "true"); current = link; } else { link.removeAttribute("aria-current"); }
+    });
+    return current;
+  }
+
+  /* A link to a folded part opens it. */
+  function openTarget() {
+    var wanted = target();
+    if (wanted && wanted.tagName === "DETAILS") { wanted.open = true; }
+  }
+
+  window.addEventListener("hashchange", function () {
+    openTarget();
+    var current = showPanel();
+    if (current) {
+      current.focus({ preventScroll: true });
+      current.closest(".tabs").scrollIntoView({ block: "start" });
+    }
+  });
+
+  window.addEventListener("beforeprint", function () { each("details.fold", function (d) { d.open = true; }); });
+
+  document.addEventListener("DOMContentLoaded", function () {
+    each("[data-toggle]", function (button) {
+      var name = button.getAttribute("data-toggle");
+      button.hidden = false;
+      button.setAttribute("aria-pressed", root.classList.contains(name) ? "true" : "false");
+      button.addEventListener("click", function () {
+        var on = !root.classList.contains(name);
+        root.classList.toggle(name, on);
+        each('[data-toggle="' + name + '"]', function (same) { same.setAttribute("aria-pressed", on ? "true" : "false"); });
+        write(name, on);
+      });
+    });
+    each("[data-open-all]", function (button) {
+      button.hidden = false;
+      button.addEventListener("click", function () { each("details.fold", function (d) { d.open = true; }); });
+    });
+    /* The language list and "More" close on Escape or a press elsewhere. */
+    each("details.menu, details.langs", function (box) {
+      document.addEventListener("click", function (e) { if (box.open && !box.contains(e.target)) { box.open = false; } });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && box.open) { box.open = false; box.querySelector("summary").focus(); }
+      });
+    });
+    openTarget();
+    showPanel();
+  });
+}());
