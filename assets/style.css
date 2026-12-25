@@ -300,3 +300,14 @@ h2{margin-top:1.8rem}
 @media (max-width:40rem){.studio .tile .line{display:none}.editions .device{height:7.5rem}.editions .device .drawing.iphone{height:5.5rem}.kinds li{padding:.45rem .5rem}.kinds span{font-size:.82rem}}
 @media (forced-colors:active){.kinds li,.pair>li,.systems li>a,.systems li>span{border:2px solid CanvasText}}
 @media print{.top,.dock,.langs,footer,.tabs,.next,.actions{display:none}.js .panel{display:block}}
+/* why a visitor needs it: their moment, then the answer */
+.needs{display:grid;gap:.55rem;list-style:none;padding:0;margin:.8rem 0;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr))}
+.needs li{display:flex;margin:0;max-width:none;min-width:0}
+.need{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:.8rem;align-content:center;align-items:center;width:100%;padding:.7rem .85rem;background:var(--card);border:2px solid var(--line);border-radius:18px;color:var(--ink);text-decoration:none;text-align:start}
+.need img{width:3rem;height:3rem;grid-row:span 2}
+.need b{font-size:1.08rem;line-height:1.45}
+.need span{color:var(--muted);font-size:.92rem;line-height:1.55}
+.need:hover{border-color:var(--primary)}.need:hover b{text-decoration:underline}
+@media (forced-colors:active){.need{border:2px solid CanvasText}}
+/* the first page stays short on phones: the systems are already named at the top */
+@media (max-width:40rem){.try-end .editions{display:none}.studio .tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem}.studio .tile{padding:.3rem}.studio .tile h3{font-size:.82rem;overflow-wrap:anywhere}.studio .tile .tag{font-size:.62rem;padding:0 .25rem}.need{padding:.55rem .7rem}.need img{width:2.6rem;height:2.6rem}}
