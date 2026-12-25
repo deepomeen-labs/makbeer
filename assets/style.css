@@ -311,3 +311,4 @@ h2{margin-top:1.8rem}
 @media (forced-colors:active){.need{border:2px solid CanvasText}}
 /* the first page stays short on phones: the systems are already named at the top */
 @media (max-width:40rem){.try-end .editions{display:none}.studio .tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem}.studio .tile{padding:.3rem}.studio .tile h3{font-size:.82rem;overflow-wrap:anywhere}.studio .tile .tag{font-size:.62rem;padding:0 .25rem}.need{padding:.55rem .7rem}.need img{width:2.6rem;height:2.6rem}}
+.needs li:first-child{grid-column:1/-1}.needs li:first-child .need{border-color:var(--primary);border-width:3px;background:var(--mint)}.needs li:first-child b{font-size:1.3rem}.needs li:first-child span{color:var(--ink)}
