@@ -311,4 +311,17 @@ h2{margin-top:1.8rem}
 @media (forced-colors:active){.need{border:2px solid CanvasText}}
 /* the first page stays short on phones: the systems are already named at the top */
 @media (max-width:40rem){.try-end .editions{display:none}.studio .tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem}.studio .tile{padding:.3rem}.studio .tile h3{font-size:.82rem;overflow-wrap:anywhere}.studio .tile .tag{font-size:.62rem;padding:0 .25rem}.need{padding:.55rem .7rem}.need img{width:2.6rem;height:2.6rem}}
-.needs li:first-child{grid-column:1/-1}.needs li:first-child .need{border-color:var(--primary);border-width:3px;background:var(--mint)}.needs li:first-child b{font-size:1.3rem}.needs li:first-child span{color:var(--ink)}
+.everyday ul{display:grid;gap:.7rem;list-style:none;padding:0;margin:.6rem 0;grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr))}
+.everyday li{margin:0;display:flex;max-width:none;min-width:0}
+.everyday a{display:flex;flex-direction:column;width:100%;overflow:hidden;background:var(--card);border:2px solid var(--line);border-radius:14px;font-weight:700;text-align:center;text-decoration:none}
+.everyday a span{flex:1;display:flex;align-items:center;justify-content:center;padding:.45rem .5rem;font-size:.98rem;line-height:1.45}
+.everyday a:hover{border-color:var(--primary)}.everyday a:hover span{text-decoration:underline}
+.scene{display:block;width:100%;height:auto;aspect-ratio:8/5}
+.cases .scene{border-radius:12px;margin-bottom:.6rem}
+@media (min-width:62rem){.everyday ul{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.cases{display:grid;gap:.8rem;list-style:none;padding:0;margin:1rem 0;grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr))}
+.cases>li{margin:0;max-width:none;min-width:0;padding:.9rem 1rem;background:var(--card);border:1px solid var(--line);border-radius:18px}
+.cases h2{margin:0 0 .4rem;font-size:1.2rem}
+.keep{color:var(--muted);font-size:.92rem}
+@media (min-width:40rem){.needs{display:flex;flex-wrap:wrap;justify-content:center}.needs li{flex:0 0 calc(50% - .28rem)}}
+@media (min-width:62rem){.needs li{flex-basis:calc(25% - .42rem)}.need{display:flex;flex-direction:column;justify-content:flex-start;text-align:center;gap:.35rem;padding:1rem .8rem}}
